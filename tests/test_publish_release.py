@@ -176,6 +176,31 @@ class PublishReleaseTests(unittest.TestCase):
         self.assertEqual(plan["release"]["version"], tag)
         self.assertTrue(all(key.startswith(f"releases/{tag}/") for _, key, _ in plan["uploads"]))
 
+    def test_an_android_only_tag_publishes_just_the_android_file(self):
+        tag = "runner-android-v1.0.5"
+        with tempfile.TemporaryDirectory() as d:
+            assets = make_release_dir(Path(d), tag="v1.0.5", pick=0)
+            plan = pr.plan_release(tag, assets, ARTIFACT_MAP, "2026-11-14")
+        files = plan["release"]["files"]
+        self.assertEqual({(f["app"], f["platform"]) for f in files}, {("service-runner", "android")})
+        self.assertEqual(plan["release"]["scope"], "runner-android")
+        self.assertEqual(plan["release"]["version"], tag)
+
+    def test_android_only_scopes_are_known_and_restricted_to_android(self):
+        self.assertEqual(pr.split_tag("runner-android-v1.0.5"), ("runner-android", "v1.0.5"))
+        for scope, app in (("services-android", "service-builder"), ("templates-android", "template-editor"), ("runner-android", "service-runner")):
+            entries = [e for e in ARTIFACT_MAP["files"] if pr.in_scope(e, f"{scope}-v1.0.5")]
+            self.assertTrue(entries, scope)
+            self.assertTrue(all(e["app"] == app and e["platform"] == "android" for e in entries), scope)
+
+    def test_android_only_releases_have_their_own_retention_group(self):
+        def rel(version, scope):
+            return {"version": version, "channel": "stable", "published": "2026-11-14", "files": [], "documents": [], "scope": scope}
+        matrix = {"releases": [rel("runner-v1.0.4", "runner"), rel("runner-v1.0.3", "runner")]}
+        merged, dropped = pr.merge_matrix(matrix, rel("runner-android-v1.0.5", "runner-android"), keep=2)
+        self.assertEqual(dropped, [])
+        self.assertEqual(len(merged["releases"]), 3)
+
     def test_split_tag_and_unknown_app(self):
         self.assertEqual(pr.split_tag("midi-player-v1.0.2"), ("midi-player", "v1.0.2"))
         self.assertEqual(pr.split_tag("v1.0.2-a.1"), (None, "v1.0.2-a.1"))
