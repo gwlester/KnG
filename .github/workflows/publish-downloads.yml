@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Virtual Church Musician release tag, e.g. v1.0.1-b.7 or runner-v1.0.2-a.2 (blank = newest release). Ignored if deprecate_before is set."
+        description: "Virtual Church Musician release tag, e.g. v1.0.1-b.7, runner-v1.0.2-a.2 or runner-android-v1.0.5 (blank = newest release). Ignored if deprecate_before is set."
         required: false
         default: ""
       macos_notarized:

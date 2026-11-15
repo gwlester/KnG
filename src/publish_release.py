@@ -49,7 +49,12 @@ SCOPE_TO_MAP_APP = {
     "templates": "template-editor",
     "runner": "service-runner",
     "security": "security",
+    # Android-only releases ("runner-android-v1.0.5"): the same product, restricted to its Android file.
+    "services-android": "service-builder",
+    "templates-android": "template-editor",
+    "runner-android": "service-runner",
 }
+ANDROID_ONLY_SCOPES = frozenset({"services-android", "templates-android", "runner-android"})
 SCOPED_TAG_RE = re.compile(r"^(?:(?P<scope>[a-z][a-z-]*)-)?(?P<plain>v\d.*)$")
 
 
@@ -73,7 +78,11 @@ def version_parts(tag: str) -> dict:
 def in_scope(entry: dict, tag: str) -> bool:
     """A per-app tag publishes only that app's files; a suite tag publishes every app."""
     scope = split_tag(tag)[0]
-    return scope is None or entry.get("app") == SCOPE_TO_MAP_APP[scope]
+    if scope is None:
+        return True
+    if scope in ANDROID_ONLY_SCOPES and entry.get("platform") != "android":
+        return False
+    return entry.get("app") == SCOPE_TO_MAP_APP[scope]
 
 
 def channel_for(tag: str) -> str:
