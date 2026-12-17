@@ -15,7 +15,11 @@ Yes. Every app has a **Try the Demo** button that runs it with no Server at all,
 
 ## Do the free apps need the Server?
 
-Yes. The apps connect over your church's network to the VCM Server, which stores your hymnals, hymns, chants, templates, and services and plays the music at the right moment.
+Yes. The apps connect over your church's network to the VCM Server, which stores your hymnals, hymns, chants, templates, and services and plays the music at the right moment. The one exception is VCM Runner on Android, which can run a service that was saved on the phone earlier (see the next question).
+
+## Can I run a service away from the church, with no Server?
+
+Yes, on Android. While the phone is on your church network, load the service in VCM Runner and tap **Save for offsite**. The phone downloads the service's MP3 audio and checks every file. Later, with no Server and no network, for example at a graveside or a funeral home, open VCM Runner and tap **Offsite (no server)**, then use Play, Stop and Next as usual. When the service ends, the app offers to delete the saved copy. Offsite mode plays MP3 files only (an item that has only a MIDI file is flagged when you save and skipped), and it needs VCM Server 1.0.4 or later to save a service. It is not available on iPhone.
 
 ## What does it play?
 

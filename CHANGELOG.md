@@ -10,6 +10,7 @@ per-tag release notes once releases begin.
 
 ### Changed
 
+- VCM Runner for Android: Offsite mode (save a service on the phone, run it with no network) on the home page, the VCM page (new feature card), the FAQ, and a new training video, "Running a service away from church".
 - Download page: the Windows installer defaults to the MSI for every desktop app (VCM Administrator, Services, Templates and Runner joined the Server and MIDI Player); the EXE is still offered as the other choice.
 - FastSpring: the download page's Buy a license button now opens the live storefront (`kngconsulting.onfastspring.com`) instead of the test one, so real card payments are accepted.
 - Order Information box (after a purchase or Test Drive request): links to the offline license page, which was not linked from anywhere.
