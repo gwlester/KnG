@@ -183,7 +183,7 @@ def _upsert_issuance_row(reference: str, email: str, app_ids: list[str]) -> dict
         "reference": {"S": reference},
         "source": {"S": "purchase"},
         "email": {"S": email},
-        "kinds": {"SS": app_ids or ["server"]},
+        "kinds": {"SS": app_ids},
         "short_key": {"S": short_key},
         "short_key_hash": {"S": hash_short_key(short_key)},
         "created_at": {"S": datetime.now(timezone.utc).isoformat()},
@@ -234,9 +234,12 @@ def webhook(event, context):
             "item_products": [i.get("product") for i in order.get("items", [])],
         }))
         reference = _order_reference(order)
-        if not reference:
+        app_ids = _app_ids_for_order(order)
+        # The FastSpring store also sells products that need no license
+        # (another product's order reaches this webhook too): skip those.
+        if not reference or not app_ids:
             continue
-        _upsert_issuance_row(reference, _order_email(order), _app_ids_for_order(order))
+        _upsert_issuance_row(reference, _order_email(order), app_ids)
     return _json(200, {"ok": True})
 
 
@@ -275,6 +278,8 @@ def fulfill(event, context):
         "item_products": [i.get("product") for i in order.get("items", [])],
     }))
     app_ids = _app_ids_for_order(order)
+    if not app_ids:
+        return _error(404, "This order has no Virtual Church Musician product.")
     row = _upsert_issuance_row(reference, _order_email(order), app_ids)
     return _json(
         200,
@@ -282,7 +287,7 @@ def fulfill(event, context):
             "ok": True,
             "reference": reference,
             "short_key": row.get("short_key", {}).get("S"),
-            "kinds": app_ids or row.get("kinds", {}).get("SS", []),
+            "kinds": app_ids,
         },
     )
 

@@ -147,6 +147,36 @@ class OrderFulfillmentHandlerTests(unittest.TestCase):
         self.assertEqual(result["statusCode"], 200)
         self.dynamo.put_item.assert_not_called()
 
+    def test_webhook_skips_orders_without_one_of_our_products(self):
+        event = _signed_event(_order_completed_payload(products=["some-other-product"]))
+
+        result = handler.handler(event, None)
+
+        self.assertEqual(result["statusCode"], 200)
+        self.dynamo.put_item.assert_not_called()
+
+    def test_webhook_licenses_only_our_products_in_a_mixed_order(self):
+        event = _signed_event(
+            _order_completed_payload(products=["some-other-product", "virtual-church-musician-midi-player"])
+        )
+
+        handler.handler(event, None)
+
+        item = self.dynamo.put_item.call_args.kwargs["Item"]
+        self.assertEqual(item["kinds"]["SS"], ["midi-player"])
+
+    def test_fulfill_rejects_an_order_without_one_of_our_products(self):
+        order_body = {"completed": True, "reference": "order-123", "items": [{"product": "some-other-product"}]}
+        response = mock.Mock()
+        response.read.return_value = json.dumps(order_body).encode("utf-8")
+        response.__enter__ = mock.Mock(return_value=response)
+        response.__exit__ = mock.Mock(return_value=False)
+        with mock.patch.object(handler.urllib_request, "urlopen", return_value=response):
+            result = handler.handler({"queryStringParameters": {"fulfill": "1", "order": "order-123"}}, None)
+
+        self.assertEqual(result["statusCode"], 404)
+        self.dynamo.put_item.assert_not_called()
+
     def test_webhook_does_not_overwrite_an_existing_row(self):
         self.dynamo.get_item.return_value = {"Item": {"reference": {"S": "order-123"}, "short_key": {"S": "EXISTING"}}}
         event = _signed_event(_order_completed_payload(reference="order-123"))
@@ -199,7 +229,11 @@ class OrderFulfillmentHandlerTests(unittest.TestCase):
         self.dynamo.get_item.return_value = {
             "Item": {"reference": {"S": "order-123"}, "short_key": {"S": "ALREADY-ISSUED"}}
         }
-        order_body = {"completed": True, "reference": "order-123", "items": []}
+        order_body = {
+            "completed": True,
+            "reference": "order-123",
+            "items": [{"product": "virtual-church-musician-server"}],
+        }
         response = mock.Mock()
         response.read.return_value = json.dumps(order_body).encode("utf-8")
         response.__enter__ = mock.Mock(return_value=response)
