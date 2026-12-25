@@ -13,7 +13,8 @@ KnG website, Terraform, and site files.
 - `content/findcache/` — the FindCache overview and user-guide pages (Markdown with `title`,
   `slug`, `order`, `summary` front matter), rendered by `build_blog.py` to `www/findcache*.html`
   under the "Just for Fun" nav entry; `www/fun.html` (hand-written) is that section's landing
-  page, and `www/img/findcache/` holds its screenshots, icon and download QR code
+  page, and `www/img/findcache/` holds its screenshots, icon and download QR code; Starfall has a card there
+  too (`www/img/starfall/`), and is its own site and repository
 - `src/` — Python: `build_blog.py` renders `content/blog/` into
   `www/blog/`; `contact_handler/` is the contact-form Lambda
 - `content/downloads/` — `options.json` (public picker options for the Download

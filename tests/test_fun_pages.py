@@ -47,6 +47,13 @@ class FunLandingPageTests(unittest.TestCase):
         self.assertIn(f'href="{APK_URL}"', html)
         self.assertRegex(html, r'<img[^>]+src="img/findcache/qr\.svg"[^>]+alt="[^"]+"')
 
+    def test_starfall_card(self):
+        html = read("fun.html")
+        self.assertIn('href="https://starfall.kng-consulting.com/"', html)
+        self.assertIn('href="https://starfall.kng-consulting.com/help"', html)
+        self.assertRegex(html, r'<img[^>]+src="img/starfall/map\.png"[^>]+alt="[^"]+"')
+        self.assertNotIn("no accounts", html)
+
     def test_qr_file_exists_and_is_svg(self):
         svg = (ROOT / "www" / "img" / "findcache" / "qr.svg").read_text(encoding="utf-8")
         self.assertTrue(svg.lstrip().startswith("<svg"))
