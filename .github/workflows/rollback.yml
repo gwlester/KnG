@@ -63,8 +63,9 @@ jobs:
       - name: Flip CloudFront origin path back
         shell: bash
         run: |
-          .github/scripts/set_cloudfront_origin_path.sh \
-            "${CLOUDFRONT_DISTRIBUTION_ID}" "/releases/${{ inputs.release_sha }}" > /dev/null
+          old_origin_path="$(.github/scripts/set_cloudfront_origin_path.sh \
+            "${CLOUDFRONT_DISTRIBUTION_ID}" "/releases/${{ inputs.release_sha }}")"
+          echo "OLD_ORIGIN_PATH=${old_origin_path}" >> "${GITHUB_ENV}"
 
       - name: Invalidate CloudFront cache
         shell: bash
@@ -81,3 +82,10 @@ jobs:
         run: |
           .github/scripts/set_cloudfront_origin_path.sh \
             "${PREVIEW_CLOUDFRONT_DISTRIBUTION_ID}" "/releases/${{ inputs.release_sha }}" > /dev/null
+
+      # Never fails the rollback: the live site is already switched. Search
+      # engines find changed pages by themselves too, only later.
+      - name: Tell search engines about changed pages (IndexNow)
+        continue-on-error: true
+        shell: bash
+        run: .github/scripts/announce_changes.sh "${OLD_ORIGIN_PATH}" "/releases/${{ inputs.release_sha }}"
