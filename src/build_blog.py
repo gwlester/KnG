@@ -243,6 +243,13 @@ def render_tokens(text: str) -> str:
     )
 
 
+def search_description(summary: str, limit: int = 160) -> str:
+    """A post's summary, cut after a whole word to what search engines show. The blog's own lists keep all of it."""
+    if len(summary) <= limit:
+        return summary
+    return summary[: limit - 2].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "..."
+
+
 def render_post_page(post: Post) -> str:
     body = f"""
     <main>
@@ -257,7 +264,7 @@ def render_post_page(post: Post) -> str:
     </main>"""
     return page_shell(
         title=f"{post.title} | KnG Consulting Blog",
-        description=post.summary,
+        description=search_description(post.summary),
         prefix="../",
         body=body,
         current="blog/index.html",
@@ -640,7 +647,7 @@ def render_videos_page() -> Path:
     out.write_text(
         page_shell(
             title="Training | KnG Consulting",
-            description="Training and demo videos for Virtual Church Musician, by role: connecting to your VCM Server, and using VCM Administrator, VCM Templates, VCM Services and VCM Runner.",
+            description="Training and demo videos for Virtual Church Musician, by role: VCM Server connections, VCM Administrator, VCM Templates, VCM Services and VCM Runner.",
             prefix="",
             body=body,
             current="training.html",

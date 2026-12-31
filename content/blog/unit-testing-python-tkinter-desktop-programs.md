@@ -1,7 +1,7 @@
 ---
 title: Unit Testing Python/Tkinter Desktop Programs
 date: 2026-10-19
-summary: Tkinter code is testable once you stop testing Tkinter -- mock every Tk interaction, keep logic out of widgets, and prove the mocks are complete by running headless.
+summary: Tkinter code is testable once you stop testing Tkinter -- mock every Tk interaction, keep logic out of widgets, and prove the mocks by running headless.
 ---
 
 Desktop GUI code has a bad reputation for being untestable. Most of that
