@@ -1,7 +1,7 @@
 ---
 title: End to End Testing of React Native Programs
 date: 2026-12-07
-summary: Emulator-based end to end tests for React Native live or die on teardown discipline -- give runs time to fully exit, reset state deliberately, and clean up what they leave behind.
+summary: Emulator-based end to end tests for React Native live or die on teardown -- let runs fully exit, reset state deliberately, and clean up what they leave.
 ---
 
 React Native's end to end story is more mature than a desktop toolkit's --

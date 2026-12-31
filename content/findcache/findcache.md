@@ -2,7 +2,7 @@
 title: FindCache
 slug: findcache
 order: 0
-description: FindCache is a free Android app for saving places and finding them again with a compass, the distance and an honest uncertainty circle. No account, no ads, no tracking.
+description: FindCache is a free Android app that saves places and guides you back with a compass, the distance and how sure it is. No account, no ads, no tracking.
 ---
 
 **FindCache** is a free Android app for saving places and finding your way back to them, like geocaching, but without an account, ads or tracking. Everything stays on your phone.
