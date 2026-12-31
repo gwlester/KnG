@@ -17,6 +17,11 @@ KnG website, Terraform, and site files.
   too (`www/img/sun-barons/`), and is its own site and repository
 - `src/` — Python: `build_blog.py` renders `content/blog/` into
   `www/blog/`; `contact_handler/` is the contact-form Lambda
+- `www/sitemap.xml` lists every page that can be reached by links from the home page; `build_blog.py`
+  writes it, so do not edit it. `www/robots.txt` points search engines to it
+- `src/indexnow.py` tells search engines (Bing and others, not Google) which public pages a live
+  release or a rollback changed; the workflows run it last, and it can not fail them. Its key is the
+  `www/<32 hex digits>.txt` file, which is meant to be public
 - `content/downloads/` — `options.json` (public picker options for the Download
   page) and `artifact_map.json` (which Virtual Church Musician release assets are
   published where); `src/download_handler/` is the download Lambda and

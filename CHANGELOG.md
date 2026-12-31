@@ -33,6 +33,8 @@ per-tag release notes once releases begin.
 
 ### Added
 
+- `sitemap.xml` (written by `build_blog.py`) and `robots.txt`, so search engines find every public page.
+- Live releases and rollbacks tell search engines which public pages changed (IndexNow, `src/indexnow.py`); the first one announces them all.
 - Coming-soon site with product and blog sections.
 - AWS deployment workflow (Terraform + S3/CloudFront via GitHub OIDC).
 - Working-instructions housekeeping: `CLAUDE.md`, `Prompts/ToDo.md` and

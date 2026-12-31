@@ -212,3 +212,10 @@ jobs:
               aws s3 rm "s3://${S3_BUCKET_NAME}/releases/${sha}/" --recursive
             fi
           done
+
+      # Never fails the release: the live site is already switched. Search
+      # engines find changed pages by themselves too, only later.
+      - name: Tell search engines about changed pages (IndexNow)
+        continue-on-error: true
+        shell: bash
+        run: .github/scripts/announce_changes.sh "${OLD_ORIGIN_PATH}" "/releases/${GITHUB_SHA}"

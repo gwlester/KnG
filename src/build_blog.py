@@ -15,6 +15,8 @@ from pathlib import Path
 
 import markdown
 
+from indexnow import public_pages
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = REPO_ROOT / "content" / "blog"
 LEGAL_DIR = REPO_ROOT / "content" / "legal"
@@ -904,6 +906,21 @@ def refresh_download_page() -> None:
     DOWNLOAD_PAGE.write_text(html, encoding="utf-8")
 
 
+def render_sitemap(www_dir: Path | None = None) -> int:
+    """Write www/sitemap.xml, which www/robots.txt names: every page that can be reached by links from the
+    home page. Runs last, when all pages are there. Returns the number of pages."""
+    www = www_dir or WWW_DIR
+    urls = sorted(public_pages(www))
+    (www / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{html_lib.escape(url)}</loc></url>\n" for url in urls)
+        + "</urlset>\n",
+        encoding="utf-8",
+    )
+    return len(urls)
+
+
 def main() -> None:
     posts = load_posts()
     if not posts:
@@ -931,9 +948,11 @@ def main() -> None:
     refresh_overview_hooks()
     refresh_download_page()
     refresh_chrome()
+    in_sitemap = render_sitemap()
     print(f"Rendered {len(posts)} post(s) to {BLOG_OUT_DIR}")
     print(f"Rendered {len(legal)} legal page(s) to {WWW_DIR}")
     print(f"Rendered {len(findcache)} FindCache page(s) to {WWW_DIR}")
+    print(f"Listed {in_sitemap} page(s) in {WWW_DIR / 'sitemap.xml'}")
 
 
 if __name__ == "__main__":
