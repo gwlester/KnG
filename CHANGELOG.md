@@ -10,6 +10,7 @@ per-tag release notes once releases begin.
 
 ### Changed
 
+- The app icons on the Virtual Church Musician and Just for Fun pages have a text for those who cannot see them (reported by Bing Webmaster Tools).
 - Just for Fun page: Starfall is now called Sun Barons, at `sunbarons.kng-consulting.com` (name, links, map picture; "How to play" goes to the public guide).
 - Just for Fun page: a card for Starfall, the space strategy game (blurb, map picture, links to play and to its help). The page's introduction no longer says that everything on it works without an account.
 - VCM Runner for Android: Offsite mode (save a service on the phone, run it with no network) on the home page, the VCM page (new feature card), the FAQ, and a new training video, "Running a service away from church".
